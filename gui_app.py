@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-汉王 Clear7 锦鲤 / 骁龙版 Wi-Fi 兼容修复 图形化傻瓜工具 (GUI)
+汉王 Clear7 锦鲤 / 骁龙版 Wi-Fi 兼容修复 图形化一键版工具 (GUI)
 - 零命令行、零环境预装（通过 GitHub Actions 打包为 Windows 单文件 .exe 与 macOS .app）
 - 自动后台下载 Google 官方 adb/fastboot 与 7-Zip，自动适配 macOS libusb
 - 纯大按钮 + 弹窗文件选择 + 白话中文引导

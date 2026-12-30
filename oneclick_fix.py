@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-汉王 Clear7 锦鲤 / 骁龙版 Wi-Fi 兼容修复 全自动傻瓜向导 (v1.1)
+汉王 Clear7 锦鲤 / 骁龙版 Wi-Fi 兼容修复 全自动一键版向导 (v1.1)
 特性：
   - 零第三方依赖，支持 macOS / Windows / Linux
   - 自动下载 Google 官方 platform-tools (adb + fastboot)
@@ -35,7 +35,7 @@ import extract_init_boot  # noqa: E402
 
 def banner():
     print("=" * 64)
-    print("  汉王 Clear7 锦鲤 / 骁龙版 Wi-Fi 兼容修复【全自动傻瓜向导】")
+    print("  汉王 Clear7 锦鲤 / 骁龙版 Wi-Fi 兼容修复【全自动一键版】")
     print("  开源地址: https://github.com/EpiphyllumLove/hanvon-clear7-wifi-fix")
     print("=" * 64)
 

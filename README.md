@@ -50,7 +50,7 @@
 
 ```text
 hanvon-clear7-wifi-fix/
-├── oneclick_fix.py                # 跨平台傻瓜一键向导（macOS / Windows / Linux）
+├── oneclick_fix.py                # 跨平台一键版向导（macOS / Windows / Linux）
 ├── 双击运行_macOS.command          # macOS 双击启动入口
 ├── 双击运行_Windows.bat            # Windows 双击启动入口
 ├── releases/
