@@ -11,6 +11,26 @@
 
 ---
 
+## 🚀 傻瓜一键向导（新手推荐，全程中文引导）
+
+不想敲命令行？直接下载本仓库（点击右上角 **Code → Download ZIP** 解压，或 `git clone`）：
+
+- **macOS 用户**：双击 **`双击运行_macOS.command`**（或在终端运行 `python3 oneclick_fix.py`）
+- **Windows 用户**：双击 **`双击运行_Windows.bat`**（需已安装 Python 3，并将 Google 官方 `platform-tools` 解压放到同目录或加入环境变量）
+- **Linux 用户**：终端运行 `python3 oneclick_fix.py`
+
+运行后只需按屏幕中文菜单提示依次输入 **`1 → 2 → 3 → 4 → 5`**，程序会自动完成：
+1. 自动处理 macOS `ADB_LIBUSB=1` 与 `fb_libusb` 编译；
+2. 自动解包汉王官方升级包提取并备份原厂 `init_boot.img`；
+3. 自动推送原厂镜像、下载安装官方 Magisk；
+4. 自动识别当前 A/B 槽位、重启进 **`fastbootd`** 刷入修补后的 `init_boot`；
+5. 自动推送 `Clear7WifiFix.zip` 修复模块并一键验证修复是否生效；
+6. 内置 **`[6] 一键还原原厂 init_boot.img`**，随时可无损取消 Root。
+
+> 📦 只要预编译安装包的用户也可以直接前往右侧 [**Releases**](https://github.com/EpiphyllumLove/hanvon-clear7-wifi-fix/releases) 下载 `Clear7WifiFix.zip` 和 `Clear7WiFiHelper.apk`。
+
+---
+
 ## 一、问题根因分析（为什么有些 Wi-Fi 连不上？）
 
 通过实机抓取 `wpa_supplicant` 与 `SupplicantStaNetworkHalAidlImpl` 底层日志，发现 Clear7 锦鲤（Android 13 Vendor + Android 14 System）存在一个明确的固件 Bug：
@@ -30,6 +50,9 @@
 
 ```text
 hanvon-clear7-wifi-fix/
+├── oneclick_fix.py                # 跨平台傻瓜一键向导（macOS / Windows / Linux）
+├── 双击运行_macOS.command          # macOS 双击启动入口
+├── 双击运行_Windows.bat            # Windows 双击启动入口
 ├── releases/
 │   ├── Clear7WifiFix.zip          # Magisk 模块（8KB，直接刷入）
 │   └── Clear7WiFiHelper.apk       # 墨水屏工具 App（16KB，一键开原生设置/诊断Wi-Fi）

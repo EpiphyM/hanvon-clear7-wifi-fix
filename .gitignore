@@ -9,9 +9,11 @@
 *.keystore
 *.jks
 
-# Build outputs
+# Build outputs & local user backups
 build/
 out/
+backup/
+platform-tools/
 __pycache__/
 *.pyc
 .DS_Store
