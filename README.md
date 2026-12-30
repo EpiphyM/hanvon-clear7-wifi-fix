@@ -20,7 +20,8 @@
    - **苹果 Mac 电脑**：直接下载 **`Clear7WifiFix-macOS.zip`**，解压后双击 **`Clear7WifiFix.app`**（如提示“来自身份不明的开发者”，右键点图标 → 打开）。
 2. 插上数据线，窗口顶部会自动变绿显示 `🟢 已连接 Clear7`。
 3. 照着窗口里 **4 个大按钮** 从上往下点完就行：
-   - **第 1 步**：弹窗选一下你从汉王官网下的升级包（`.exe` / `update.zip` 都行，内置解包工具，自动下载 ADB 和 Magisk）
+   - **第 1 步**：弹窗选一下你对应版本的汉王官方升级包（`.exe` / `update.zip` 都行，内置解包工具，自动下载 ADB 和 Magisk）
+     - 📥 汉王官方系统固件阿里云盘合集：https://www.alipan.com/s/FsrLDHWfpK9 （提取码：`e5a9`）
    - **第 2 步**：平板点完修补后，一键自动进 `fastbootd` 刷入 Root 并等开机
    - **第 3 步**：一键把 `Clear7WifiFix.zip` 推到平板并打开 Magisk
    - **第 4 步**：一键检测是否修好，弹窗提示成功！
@@ -168,6 +169,14 @@ cd magisk-module && ./build_module.sh /path/to/ServiceWifiResources.apk
 # 编译 WiFi兼容助手 APK
 cd helper-apk && ./build_apk.sh
 ```
+
+## 致谢 / Credits
+
+- 感谢 B 站 UP 主 [**万象更新_技术实验室**](https://www.bilibili.com/video/BV18ZtdzFEeB) 分享的汉王骁龙芯片 Root 教程与社区资料整理；
+- 感谢 **@BuringStraw** 分享的汉王官方系统固件阿里云盘链接（https://www.alipan.com/s/FsrLDHWfpK9 ，提取码：`e5a9`）；
+- 感谢评论区各位先行者踩坑总结的 `init_boot` 与 `fastbootd` 关键经验。
+
+![致谢截图](assets/credits.png)
 
 ## License
 
