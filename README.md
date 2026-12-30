@@ -11,23 +11,22 @@
 
 ---
 
-## 🚀 傻瓜一键向导（新手推荐，全程中文引导）
+## 🚀 零门槛图形界面版（完全不需要懂电脑，直接下载双击！）
 
-不想敲命令行？直接下载本仓库（点击右上角 **Code → Download ZIP** 解压，或 `git clone`）：
+**不用装 Python、不用装 ADB、不用装 7-Zip、不用看任何黑框命令行！**
 
-- **macOS 用户**：双击 **`双击运行_macOS.command`**（或在终端运行 `python3 oneclick_fix.py`）
-- **Windows 用户**：双击 **`双击运行_Windows.bat`**（需已安装 Python 3，并将 Google 官方 `platform-tools` 解压放到同目录或加入环境变量）
-- **Linux 用户**：终端运行 `python3 oneclick_fix.py`
+1. 前往 [**Releases 最新版**](https://github.com/EpiphyllumLove/hanvon-clear7-wifi-fix/releases/latest) 直接下载对应电脑的独立软件：
+   - **Windows 电脑**：直接下载 **`Clear7WifiFix-Windows.exe`**，双击打开即可！
+   - **苹果 Mac 电脑**：直接下载 **`Clear7WifiFix-macOS.zip`**，解压后双击 **`Clear7WifiFix.app`**（如提示“来自身份不明的开发者”，右键点图标 → 打开）。
+2. 插上数据线，窗口顶部会自动变绿显示 `🟢 已连接 Clear7`。
+3. 照着窗口里 **4 个大按钮** 从上往下点完就行：
+   - **第 1 步**：弹窗选一下你从汉王官网下的升级包（`.exe` / `update.zip` 都行，内置解包工具，自动下载 ADB 和 Magisk）
+   - **第 2 步**：平板点完修补后，一键自动进 `fastbootd` 刷入 Root 并等开机
+   - **第 3 步**：一键把 `Clear7WifiFix.zip` 推到平板并打开 Magisk
+   - **第 4 步**：一键检测是否修好，弹窗提示成功！
+   - *(底部还自带 **「装 WiFi兼容助手」** 和 **「一键还原原厂取消 Root」** 按钮)*
 
-运行后只需按屏幕中文菜单提示依次输入 **`1 → 2 → 3 → 4 → 5`**，程序会自动完成：
-1. 自动处理 macOS `ADB_LIBUSB=1` 与 `fb_libusb` 编译；
-2. 自动解包汉王官方升级包提取并备份原厂 `init_boot.img`；
-3. 自动推送原厂镜像、下载安装官方 Magisk；
-4. 自动识别当前 A/B 槽位、重启进 **`fastbootd`** 刷入修补后的 `init_boot`；
-5. 自动推送 `Clear7WifiFix.zip` 修复模块并一键验证修复是否生效；
-6. 内置 **`[6] 一键还原原厂 init_boot.img`**，随时可无损取消 Root。
-
-> 📦 只要预编译安装包的用户也可以直接前往右侧 [**Releases**](https://github.com/EpiphyllumLove/hanvon-clear7-wifi-fix/releases) 下载 `Clear7WifiFix.zip` 和 `Clear7WiFiHelper.apk`。
+> 💡 习惯用命令行的进阶用户也可以克隆本仓库直接运行 `python3 oneclick_fix.py`，或在 [**Releases**](https://github.com/EpiphyllumLove/hanvon-clear7-wifi-fix/releases) 单独下载 `Clear7WifiFix.zip`（8KB）和 `Clear7WiFiHelper.apk`（16KB）。
 
 ---
 

@@ -1,0 +1,89 @@
+name: Build Standalone GUI Releases
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+      - name: Bundle 7-Zip for .exe SFX unpacking
+        shell: pwsh
+        run: |
+          Copy-Item "C:\Program Files\7-Zip\7z.exe" "tools\7z.exe"
+          Copy-Item "C:\Program Files\7-Zip\7z.dll" "tools\7z.dll"
+      - name: Build single-file Windows EXE
+        run: |
+          pyinstaller --noconfirm --onefile --windowed ^
+            --name "Clear7WifiFix-Windows" ^
+            --add-data "releases;releases" ^
+            --add-data "tools/extract_init_boot.py;tools" ^
+            --add-binary "tools/7z.exe;tools" ^
+            --add-binary "tools/7z.dll;tools" ^
+            gui_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: dist/Clear7WifiFix-Windows.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install libusb, sevenzip and build fb_libusb
+        run: |
+          brew install libusb sevenzip
+          cc -O2 tools/fb_libusb.c -I"$(brew --prefix libusb)/include" -L"$(brew --prefix libusb)/lib" -lusb-1.0 -Wl,-rpath,@loader_path -o tools/fb_libusb
+          cp "$(brew --prefix libusb)/lib/libusb-1.0.0.dylib" tools/
+          cp "$(brew --prefix sevenzip)/bin/7zz" tools/
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+      - name: Build macOS App Bundle
+        run: |
+          pyinstaller --noconfirm --windowed \
+            --name "Clear7WifiFix" \
+            --add-data "releases:releases" \
+            --add-data "tools/extract_init_boot.py:tools" \
+            --add-binary "tools/fb_libusb:tools" \
+            --add-binary "tools/libusb-1.0.0.dylib:tools" \
+            --add-binary "tools/7zz:tools" \
+            gui_app.py
+          cd dist && zip -r -q Clear7WifiFix-macOS.zip Clear7WifiFix.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-app
+          path: dist/Clear7WifiFix-macOS.zip
+
+  publish-release:
+    needs: [build-windows, build-macos]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/windows-exe/Clear7WifiFix-Windows.exe
+            artifacts/macos-app/Clear7WifiFix-macOS.zip
+            releases/Clear7WifiFix.zip
+            releases/Clear7WiFiHelper.apk
