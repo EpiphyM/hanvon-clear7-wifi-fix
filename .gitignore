@@ -1,0 +1,21 @@
+# Firmware / private images (never commit OEM firmware!)
+*.img
+*.bin
+*.exe
+*.rar
+*.tar
+*.gz
+*.xz
+*.keystore
+*.jks
+
+# Build outputs
+build/
+out/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Compiled native binaries
+tools/fb_libusb
+tools/mtp_push_root

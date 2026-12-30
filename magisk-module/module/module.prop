@@ -1,0 +1,6 @@
+id=clear7_wifi_wpa2_fix
+name=Clear7 Wi-Fi WPA2/WPA3 Compatibility Fix
+version=v1.0
+versionCode=1
+author=Local
+description=Disables config_wifiSaeUpgradeEnabled on Hanvon Clear7 Android 14 to bypass the WPA3-SAE PMF status_code=31 firmware bug on WPA2/WPA3 transition-mode routers.
